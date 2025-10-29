@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aero AI Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Aero AI</h1>
+      <p class="popup-subtitle">Your Universal Chrome AI Assistant</p>
+    </header>
+    
+    <main class="popup-main">
+      <div class="input-section">
+        <label for="input-text" class="input-label">Enter your text:</label>
+        <textarea 
+          id="input-text" 
+          class="input-textarea" 
+          placeholder="Type or paste text here..."
+          rows="6"
+        ></textarea>
+      </div>
+      
+      <div class="action-section">
+        <label for="action-select" class="input-label">Select AI Action:</label>
+        <select id="action-select" class="action-select">
+          <option value="auto">Auto-detect (Smart)</option>
+          <option value="summarize">Summarize</option>
+          <option value="rewrite">Rewrite</option>
+          <option value="translate">Translate</option>
+          <option value="proofread">Proofread</option>
+          <option value="explain">Explain</option>
+          <option value="write">Write/Generate</option>
+        </select>
+      </div>
+      
+      <button id="run-ai-btn" class="run-btn">
+        <span class="btn-text">Run AI</span>
+      </button>
+      
+      <div id="result-section" class="result-section hidden">
+        <h3 class="result-title">Result:</h3>
+        <div id="result" class="result-content"></div>
+        <div class="result-actions">
+          <button id="copy-result-btn" class="action-btn">Copy</button>
+          <button id="clear-result-btn" class="action-btn secondary">Clear</button>
+        </div>
+      </div>
+      
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Processing with AI...</p>
+      </div>
+      
+      <div id="error" class="error hidden"></div>
+    </main>
+    
+    <footer class="popup-footer">
+      <p class="footer-text">Powered by Chrome Built-in AI</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,259 @@
+/* styles.css - Modern styling for popup and content script elements */
+
+/* ===== FONT FACES ===== */
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('chrome-extension://__MSG_@@extension_id__/Aeonik-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('chrome-extension://__MSG_@@extension_id__/Aeonik-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* ===== POPUP STYLES ===== */
+/* Note: These styles are for the extension popup only, not for web pages */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Aeonik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.popup-container {
+  width: 400px;
+  min-height: 500px;
+  background: #ffffff;
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-header {
+  background: #f8ff9d;
+  color: #000000;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #e6ed8f;
+}
+
+.popup-header h1 {
+  margin: 0 0 5px 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.popup-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #333333;
+  opacity: 0.8;
+}
+
+.popup-main {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-section,
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Aeonik', inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  background: #fafafa;
+}
+
+.input-textarea:focus {
+  outline: none;
+  border-color: #f8ff9d;
+}
+
+.action-select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Aeonik', inherit;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.action-select:focus {
+  outline: none;
+  border-color: #f8ff9d;
+}
+
+.run-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #f8ff9d;
+  color: #000000;
+  border: 2px solid #e6ed8f;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: 'Aeonik', inherit;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.run-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(248, 255, 157, 0.4);
+  background: #f5fc8a;
+}
+
+.run-btn:active {
+  transform: translateY(0);
+}
+
+.run-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.result-section {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.result-title {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.result-content {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: 'Aeonik', inherit;
+  line-height: 1.6;
+  color: #000000;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px;
+  background: #f8ff9d;
+  color: #000000;
+  border: 2px solid #e6ed8f;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Aeonik', inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-btn:hover {
+  background: #f5fc8a;
+}
+
+.action-btn.secondary {
+  background: #e0e0e0;
+  border-color: #d0d0d0;
+}
+
+.action-btn.secondary:hover {
+  background: #d5d5d5;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  padding: 12px;
+  color: #c33;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.popup-footer {
+  background: #f5f7fa;
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 11px;
+  color: #666;
+}
